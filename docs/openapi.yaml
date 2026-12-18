@@ -1,0 +1,607 @@
+openapi: 3.1.0
+info:
+  title: Backend-Only Inventory API
+  version: 1.0.0
+  description: >
+    Dealership-scoped inventory, aging, action-history, catalog, and CSV-import
+    API. The manager/API-key scheme is for local Development assessment only;
+    it is not production authentication. Responses include X-Correlation-ID and
+    X-Trace-ID headers. Send W3C traceparent to continue an existing trace.
+servers:
+  - url: http://localhost:5096
+    description: Example local development address; use the URL printed by the API.
+tags:
+  - name: Health
+  - name: Inventory
+  - name: Aging
+  - name: Actions
+  - name: Catalog
+security:
+  - DevelopmentManager: []
+    DevelopmentApiKey: []
+paths:
+  /health/live:
+    get:
+      tags: [Health]
+      summary: Check whether the API process is alive
+      security: []
+      responses:
+        "200":
+          description: API process is alive.
+  /health/ready:
+    get:
+      tags: [Health]
+      summary: Check whether the API and required persistence are ready
+      security: []
+      responses:
+        "200":
+          description: API and database are ready.
+        "503":
+          description: A required dependency is not ready.
+  /metrics:
+    get:
+      tags: [Health]
+      summary: Read operational metrics
+      security: []
+      responses:
+        "200":
+          description: Metrics in the configured scrape format.
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/v1/catalog/makes:
+    get:
+      tags: [Catalog]
+      summary: List normalized vehicle makes
+      responses:
+        "200":
+          description: Available Make values in deterministic order.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MakeOption"
+        "401":
+          $ref: "#/components/responses/Problem"
+  /api/v1/catalog/makes/{makeId}/models:
+    get:
+      tags: [Catalog]
+      summary: List models for a Make
+      parameters:
+        - in: path
+          name: makeId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Models belonging to the requested Make.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ModelOption"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /api/v1/dealerships/{dealershipId}/vehicles:
+    parameters:
+      - $ref: "#/components/parameters/DealershipId"
+    get:
+      tags: [Inventory]
+      summary: Search and page through dealership inventory
+      description: >
+        Filters are combined. Pages are bounded and deterministically ordered;
+        a continuation cursor uses the chosen sort and stable identifier.
+        Every request is authorized for the dealership in the path.
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string, maxLength: 100 }
+          description: Case-insensitive search over VIN, stock number, Make, and Model.
+        - in: query
+          name: make
+          schema: { type: string, maxLength: 80 }
+        - in: query
+          name: model
+          schema: { type: string, maxLength: 100 }
+          description: Requires make.
+        - in: query
+          name: fromDate
+          schema: { type: string, format: date }
+          description: Inclusive arrival-date lower bound.
+        - in: query
+          name: toDate
+          schema: { type: string, format: date }
+          description: Inclusive arrival-date upper bound; cannot precede fromDate.
+        - in: query
+          name: minAgeDays
+          schema: { type: integer, minimum: 0 }
+        - in: query
+          name: maxAgeDays
+          schema: { type: integer, minimum: 0 }
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [active, inactive, all]
+            default: active
+        - in: query
+          name: sortBy
+          schema:
+            type: string
+            enum: [stockAgeDays, arrivalDate, askingPrice]
+            default: arrivalDate
+        - in: query
+          name: sortDirection
+          schema: { type: string, enum: [asc, desc], default: desc }
+        - in: query
+          name: page
+          schema: { type: integer, minimum: 1, default: 1 }
+          description: Legacy offset page. Prefer cursor for sequential traversal.
+        - in: query
+          name: pageSize
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - in: query
+          name: cursor
+          schema: { type: string }
+          description: Opaque continuation token from a preceding response.
+      responses:
+        "200":
+          description: Matching inventory page and continuation cursor.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VehiclePage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+    post:
+      tags: [Inventory]
+      summary: Create an active vehicle
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VehicleWrite"
+      responses:
+        "201":
+          description: Vehicle created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vehicle"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /api/v1/dealerships/{dealershipId}/inventory/aging:
+    parameters:
+      - $ref: "#/components/parameters/DealershipId"
+    get:
+      tags: [Aging]
+      summary: List active aging vehicles
+      description: Returns active vehicles over 90 dealership-local calendar days, oldest first, with the standard bounded vehicle-page shape.
+      responses:
+        "200":
+          description: Aging inventory page.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VehiclePage"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /api/v1/dealerships/{dealershipId}/inventory/summary:
+    parameters:
+      - $ref: "#/components/parameters/DealershipId"
+    get:
+      tags: [Aging]
+      summary: Get complete dealership inventory summary
+      description: Counts and listing-price totals cover all active inventory, not one list page.
+      responses:
+        "200":
+          description: Counts, values, age buckets, and latest action statuses.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventorySummary"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /api/v1/dealerships/{dealershipId}/inventory/action-priorities:
+    parameters:
+      - $ref: "#/components/parameters/DealershipId"
+    get:
+      tags: [Aging]
+      summary: Get the oldest aging vehicles needing an action
+      description: >
+        Returns up to five active vehicles older than 90 dealership-local
+        calendar days with no action history, ordered oldest first with a
+        stable vehicle-ID tie-breaker. totalEligibleCount reports all matches.
+        The requested limit must be from 3 to 5; fewer items are returned when
+        fewer vehicles are eligible.
+      parameters:
+        - in: query
+          name: limit
+          required: false
+          schema: { type: integer, minimum: 3, maximum: 5, default: 5 }
+      responses:
+        "200":
+          description: The total eligible count and bounded oldest-first vehicle list.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionPriorityList"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+  /api/v1/dealerships/{dealershipId}/vehicles/{id}:
+    parameters:
+      - $ref: "#/components/parameters/DealershipId"
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Inventory]
+      summary: Get vehicle details
+      responses:
+        "200":
+          description: Vehicle details, computed age, and latest action.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vehicle"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    put:
+      tags: [Inventory]
+      summary: Update vehicle details
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VehicleWrite"
+      responses:
+        "200":
+          description: Updated vehicle.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vehicle"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+    delete:
+      tags: [Inventory]
+      summary: Deactivate a vehicle while retaining its history
+      responses:
+        "204":
+          description: Vehicle deactivated.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /api/v1/dealerships/{dealershipId}/vehicles/import:
+    parameters:
+      - $ref: "#/components/parameters/DealershipId"
+    post:
+      tags: [Inventory]
+      summary: Import vehicles from a CSV file
+      description: >
+        UTF-8 CSV, maximum 5 MiB and 1,000 data rows. The whole file is
+        validated before writing. Any invalid row or duplicate dealership VIN
+        rejects the entire batch. Vehicle and catalog records are atomic.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        "200":
+          description: All rows imported.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VehicleImportResult"
+        "400":
+          description: Validation failure; no rows were imported.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/VehicleImportProblem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "413":
+          $ref: "#/components/responses/Problem"
+  /api/v1/dealerships/{dealershipId}/vehicles/{vehicleId}/actions:
+    parameters:
+      - $ref: "#/components/parameters/DealershipId"
+      - $ref: "#/components/parameters/VehicleId"
+    get:
+      tags: [Actions]
+      summary: Get chronological vehicle action history
+      responses:
+        "200":
+          description: Action entries ordered oldest to newest.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/VehicleAction" }
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    post:
+      tags: [Actions]
+      summary: Append an action or status change
+      description: New action writes require active aging stock.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: false
+          schema: { type: string, minLength: 1, maxLength: 128 }
+          description: Repeated key on this vehicle returns the original result without another action.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VehicleActionWrite"
+      responses:
+        "201":
+          description: Action appended.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VehicleAction"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          description: Target is not active aging stock. Repeated idempotency keys return the original action.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+components:
+  securitySchemes:
+    DevelopmentManager:
+      type: apiKey
+      in: header
+      name: X-Manager-Id
+    DevelopmentApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  parameters:
+    DealershipId:
+      in: path
+      name: dealershipId
+      required: true
+      schema: { type: string, format: uuid }
+    VehicleId:
+      in: path
+      name: vehicleId
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    Problem:
+      description: Operation failed; no success-shaped result is returned.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+  schemas:
+    MakeOption:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string, minLength: 1, maxLength: 80 }
+    ModelOption:
+      type: object
+      required: [id, makeId, name]
+      properties:
+        id: { type: string, format: uuid }
+        makeId: { type: string, format: uuid }
+        name: { type: string, minLength: 1, maxLength: 100 }
+    VehicleWrite:
+      type: object
+      required: [vin, make, model, vehicleType, modelYear, arrivalDate, askingPriceMinorUnits]
+      properties:
+        vin:
+          type: string
+          minLength: 17
+          maxLength: 17
+          pattern: "^[A-HJ-NPR-Za-hj-npr-z0-9]{17}$"
+        stockNumber: { type: [string, "null"], maxLength: 40 }
+        make: { type: string, minLength: 1, maxLength: 80 }
+        model: { type: string, minLength: 1, maxLength: 100 }
+        vehicleType:
+          type: string
+          enum: [Sedan, SUV, Truck, Van, Coupe, Wagon, Other]
+        modelYear:
+          type: integer
+          minimum: 1886
+          description: Cannot exceed the current calendar year plus one.
+        arrivalDate:
+          type: string
+          format: date
+          description: Required ISO date; cannot be in the future.
+        askingPriceMinorUnits: { type: integer, format: int64, minimum: 1 }
+    Vehicle:
+      type: object
+      required: [id, vin, make, model, vehicleType, modelYear, askingPriceMinorUnits, currencyCode, isActive, isAging]
+      properties:
+        id: { type: string, format: uuid }
+        vin: { type: string }
+        stockNumber: { type: [string, "null"] }
+        make: { type: string }
+        model: { type: string }
+        vehicleType: { type: string, enum: [Sedan, SUV, Truck, Van, Coupe, Wagon, Other] }
+        modelYear: { type: integer }
+        arrivalDate: { type: [string, "null"], format: date }
+        ageInDays: { type: [integer, "null"], minimum: 0 }
+        askingPriceMinorUnits: { type: integer, format: int64, minimum: 1 }
+        currencyCode: { type: string, minLength: 3, maxLength: 3 }
+        isActive: { type: boolean }
+        isAging: { type: boolean }
+        currentAction:
+          oneOf:
+            - { $ref: "#/components/schemas/VehicleAction" }
+            - { type: "null" }
+    VehiclePage:
+      type: object
+      required: [items, page, pageSize, totalCount, nextCursor]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Vehicle" }
+        page: { type: integer, minimum: 1 }
+        pageSize: { type: integer, minimum: 1, maximum: 100 }
+        totalCount: { type: integer, minimum: 0 }
+        nextCursor: { type: [string, "null"] }
+    VehicleActionWrite:
+      type: object
+      required: [actionText, status]
+      properties:
+        actionText: { type: string, minLength: 1, maxLength: 250 }
+        status: { type: string, enum: [Planned, InProgress, OnHold, Completed] }
+        note: { type: [string, "null"], maxLength: 1000 }
+        targetDate: { type: [string, "null"], format: date }
+    VehicleAction:
+      type: object
+      required: [id, actionText, status, createdBy, recordedAtUtc]
+      properties:
+        id: { type: integer, format: int64 }
+        actionText: { type: string }
+        status: { type: string, enum: [Planned, InProgress, OnHold, Completed] }
+        note: { type: [string, "null"] }
+        targetDate: { type: [string, "null"], format: date }
+        createdBy: { type: string }
+        recordedAtUtc: { type: string, format: date-time }
+    InventorySummary:
+      type: object
+      required: [totalActive, agingCount, agingWithoutActionCount, unknownAgeCount, askingPriceTotalMinorUnits, currencyCode, ageDistribution, actionStatusCounts]
+      properties:
+        totalActive: { type: integer, minimum: 0 }
+        agingCount: { type: integer, minimum: 0 }
+        agingWithoutActionCount: { type: integer, minimum: 0 }
+        unknownAgeCount: { type: integer, minimum: 0 }
+        askingPriceTotalMinorUnits: { type: integer, format: int64, minimum: 0 }
+        currencyCode: { type: string, minLength: 3, maxLength: 3 }
+        ageDistribution:
+          type: array
+          description: Four non-overlapping known-age bands. The 90+ band includes exactly 90 days; missing and future arrival dates are reported separately by unknownAgeCount.
+          items: { $ref: "#/components/schemas/AgeBucket" }
+        actionStatusCounts:
+          type: object
+          additionalProperties: { type: integer, minimum: 0 }
+    ActionPriorityList:
+      type: object
+      required: [totalEligibleCount, items]
+      properties:
+        totalEligibleCount:
+          type: integer
+          minimum: 0
+          description: Total matching active aging vehicles without any action history.
+        items:
+          type: array
+          maxItems: 5
+          items: { $ref: "#/components/schemas/Vehicle" }
+    AgeBucket:
+      type: object
+      required: [key, label, count, askingPriceTotalMinorUnits]
+      properties:
+        key:
+          type: string
+          enum: ["0-30", "31-60", "61-89", "90+"]
+        label: { type: string }
+        count: { type: integer, minimum: 0 }
+        askingPriceTotalMinorUnits: { type: integer, format: int64, minimum: 0 }
+    VehicleImportResult:
+      type: object
+      required: [importedCount]
+      properties:
+        importedCount: { type: integer, minimum: 0 }
+    VehicleImportProblem:
+      allOf:
+        - { $ref: "#/components/schemas/ProblemDetails" }
+      properties:
+        importErrors:
+          type: array
+          items: { $ref: "#/components/schemas/VehicleImportError" }
+    VehicleImportError:
+      type: object
+      required: [row, field, code, message]
+      properties:
+        row: { type: integer, minimum: 0 }
+        field: { type: string }
+        code: { type: string }
+        message: { type: string }
+    ProblemDetails:
+      type: object
+      properties:
+        type: { type: string, format: uri-reference }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string, format: uri-reference }
+        code: { type: string }
+        correlationId: { type: string }
+        traceId: { type: string }
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: string }

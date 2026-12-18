@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "InventoryDashboard.Domain/1.0.0": {
+        "runtime": {
+          "InventoryDashboard.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "InventoryDashboard.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

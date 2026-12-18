@@ -1,0 +1,11 @@
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Domain\bin\Debug\net10.0\InventoryDashboard.Domain.deps.json
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Domain\bin\Debug\net10.0\InventoryDashboard.Domain.dll
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Domain\bin\Debug\net10.0\InventoryDashboard.Domain.pdb
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Domain\obj\Debug\net10.0\InventoryDashboard.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Domain\obj\Debug\net10.0\InventoryDashboard.Domain.AssemblyInfoInputs.cache
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Domain\obj\Debug\net10.0\InventoryDashboard.Domain.AssemblyInfo.cs
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Domain\obj\Debug\net10.0\InventoryDashboard.Domain.csproj.CoreCompileInputs.cache
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Domain\obj\Debug\net10.0\InventoryDashboard.Domain.dll
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Domain\obj\Debug\net10.0\refint\InventoryDashboard.Domain.dll
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Domain\obj\Debug\net10.0\InventoryDashboard.Domain.pdb
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Domain\obj\Debug\net10.0\ref\InventoryDashboard.Domain.dll

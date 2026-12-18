@@ -1,0 +1,45 @@
+@baseUrl = http://localhost:5096
+@dealershipId = dceea010-31e8-40b8-b10b-533119c63bd0
+@vehicleId = replace-with-a-vehicle-id-from-action-priorities
+@managerId = local-manager
+@apiKey = replace-with-your-local-development-key
+@correlationId = inventory-demo-001
+@idempotencyKey = inventory-demo-action-001
+@traceparent = 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
+
+### Check API liveness and W3C trace propagation
+GET {{baseUrl}}/health/live
+X-Correlation-ID: {{correlationId}}
+traceparent: {{traceparent}}
+
+### Read dealership dashboard summary
+GET {{baseUrl}}/api/v1/dealerships/{{dealershipId}}/inventory/summary
+X-Manager-Id: {{managerId}}
+X-API-Key: {{apiKey}}
+X-Correlation-ID: {{correlationId}}
+
+### Find the oldest aging vehicles needing a first action
+GET {{baseUrl}}/api/v1/dealerships/{{dealershipId}}/inventory/action-priorities?limit=5
+X-Manager-Id: {{managerId}}
+X-API-Key: {{apiKey}}
+X-Correlation-ID: {{correlationId}}
+
+### Append a proposed action (set vehicleId from the previous response)
+POST {{baseUrl}}/api/v1/dealerships/{{dealershipId}}/vehicles/{{vehicleId}}/actions
+Content-Type: application/json
+X-Manager-Id: {{managerId}}
+X-API-Key: {{apiKey}}
+X-Correlation-ID: {{correlationId}}
+Idempotency-Key: {{idempotencyKey}}
+
+{
+  "actionText": "Price Reduction Planned",
+  "status": "Planned",
+  "note": "Review the asking price with the sales manager."
+}
+
+### Verify the persisted action history
+GET {{baseUrl}}/api/v1/dealerships/{{dealershipId}}/vehicles/{{vehicleId}}/actions
+X-Manager-Id: {{managerId}}
+X-API-Key: {{apiKey}}
+X-Correlation-ID: {{correlationId}}

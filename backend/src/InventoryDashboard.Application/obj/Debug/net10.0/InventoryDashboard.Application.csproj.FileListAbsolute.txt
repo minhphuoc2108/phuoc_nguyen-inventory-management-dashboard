@@ -1,0 +1,15 @@
+d:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\bin\Debug\net10.0\InventoryDashboard.Application.deps.json
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\bin\Debug\net10.0\InventoryDashboard.Application.dll
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\bin\Debug\net10.0\InventoryDashboard.Application.pdb
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\bin\Debug\net10.0\InventoryDashboard.Domain.dll
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\bin\Debug\net10.0\InventoryDashboard.Domain.pdb
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\obj\Debug\net10.0\InventoryDashboard.Application.csproj.AssemblyReference.cache
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\obj\Debug\net10.0\InventoryDashboard.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\obj\Debug\net10.0\InventoryDashboard.Application.AssemblyInfoInputs.cache
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\obj\Debug\net10.0\InventoryDashboard.Application.AssemblyInfo.cs
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\obj\Debug\net10.0\InventoryDashboard.Application.csproj.CoreCompileInputs.cache
+d:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\obj\Debug\net10.0\Inventor.F21DB3B5.Up2Date
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\obj\Debug\net10.0\InventoryDashboard.Application.dll
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\obj\Debug\net10.0\refint\InventoryDashboard.Application.dll
+D:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\obj\Debug\net10.0\InventoryDashboard.Application.pdb
+d:\Test_Exam\inventory-dashboard\backend\src\InventoryDashboard.Application\obj\Debug\net10.0\ref\InventoryDashboard.Application.dll

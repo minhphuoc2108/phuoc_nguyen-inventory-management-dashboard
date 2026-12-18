@@ -1,0 +1,6 @@
+{
+  "InventoryDashboard.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api",
+  "InventoryDashboard.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Application",
+  "InventoryDashboard.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Domain",
+  "InventoryDashboard.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Infrastructure"
+}

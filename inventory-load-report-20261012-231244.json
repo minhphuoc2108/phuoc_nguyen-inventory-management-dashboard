@@ -1,0 +1,47 @@
+﻿{
+    "startedAtUtc":  "2026-10-12T16:12:15.0553281Z",
+    "baseUrl":  "http://127.0.0.1:5096",
+    "datasetSize":  100000,
+    "concurrentClients":  100,
+    "requestCount":  1000,
+    "readWriteMix":  "90/10",
+    "durationSeconds":  29.177,
+    "throughputRequestsPerSecond":  34.27,
+    "failedRequests":  0,
+    "sqliteBusyOrLockedFailures":  0,
+    "sqliteBusyFailuresDuringWorkload":  0,
+    "failureDetails":  [
+
+                       ],
+    "readLatencyMilliseconds":  {
+                                    "p50":  2731,
+                                    "p95":  4695,
+                                    "p99":  4985
+                                },
+    "writeLatencyMilliseconds":  {
+                                     "p50":  2464,
+                                     "p95":  2817,
+                                     "p99":  3066
+                                 },
+    "allRequestLatencyMilliseconds":  {
+                                          "p50":  2691,
+                                          "p95":  4449,
+                                          "p99":  4985
+                                      },
+    "readP95Below200Milliseconds":  false,
+    "meetsMinimumBenchmarkWorkload":  true,
+    "performanceTargetPassed":  false,
+    "serverCpuSeconds":  226.421875,
+    "serverCpuPercentOfMachine":  64.67,
+    "serverWorkingSetBeforeBytes":  196874240,
+    "serverWorkingSetAfterBytes":  283295744,
+    "databasePath":  "C:\\Users\\minhd\\AppData\\Local\\Temp\\inventory-assessment-load-test-rerun.db",
+    "databaseBytesBeforeWorkload":  61710336,
+    "databaseBytesAfterWorkload":  61710336,
+    "walBytesBeforeWorkload":  8862152,
+    "walBytesAfterWorkload":  8862152,
+    "os":  "Microsoft Windows 10.0.26200 ",
+    "processorCount":  12,
+    "dotnetRuntime":  "4.0.30319.42000",
+    "powershellVersion":  "5.1.26100.9444"
+}

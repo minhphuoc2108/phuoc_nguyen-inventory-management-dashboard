@@ -1,0 +1,282 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Test_Exam\\inventory-dashboard\\backend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|d:\\test_exam\\inventory-dashboard\\backend\\src\\inventorydashboard.api\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|solutionrelative:src\\inventorydashboard.api\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|d:\\test_exam\\inventory-dashboard\\backend\\src\\inventorydashboard.api\\controllers\\actionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|solutionrelative:src\\inventorydashboard.api\\controllers\\actionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|d:\\test_exam\\inventory-dashboard\\backend\\src\\inventorydashboard.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|solutionrelative:src\\inventorydashboard.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|d:\\test_exam\\inventory-dashboard\\backend\\src\\inventorydashboard.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|solutionrelative:src\\inventorydashboard.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2223DB20-9D9B-4B60-8BF7-D5E4CFEE7ECB}|src\\InventoryDashboard.Application\\InventoryDashboard.Application.csproj|d:\\test_exam\\inventory-dashboard\\backend\\src\\inventorydashboard.application\\actions\\actionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2223DB20-9D9B-4B60-8BF7-D5E4CFEE7ECB}|src\\InventoryDashboard.Application\\InventoryDashboard.Application.csproj|solutionrelative:src\\inventorydashboard.application\\actions\\actionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|d:\\test_exam\\inventory-dashboard\\backend\\src\\inventorydashboard.api\\controllers\\vehiclescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|solutionrelative:src\\inventorydashboard.api\\controllers\\vehiclescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|d:\\test_exam\\inventory-dashboard\\backend\\src\\inventorydashboard.api\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|solutionrelative:src\\inventorydashboard.api\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3C2FA83-9977-494A-B14B-134994BA2314}|src\\InventoryDashboard.Infrastructure\\InventoryDashboard.Infrastructure.csproj|d:\\test_exam\\inventory-dashboard\\backend\\src\\inventorydashboard.infrastructure\\persistence\\adapters\\efinventoryoperations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3C2FA83-9977-494A-B14B-134994BA2314}|src\\InventoryDashboard.Infrastructure\\InventoryDashboard.Infrastructure.csproj|solutionrelative:src\\inventorydashboard.infrastructure\\persistence\\adapters\\efinventoryoperations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|d:\\test_exam\\inventory-dashboard\\backend\\src\\inventorydashboard.api\\diagnostics\\apitelemetry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|solutionrelative:src\\inventorydashboard.api\\diagnostics\\apitelemetry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|d:\\test_exam\\inventory-dashboard\\backend\\src\\inventorydashboard.api\\authentication\\developmentapikeyauthenticationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|solutionrelative:src\\inventorydashboard.api\\authentication\\developmentapikeyauthenticationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|d:\\test_exam\\inventory-dashboard\\backend\\src\\inventorydashboard.api\\apiexceptionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|solutionrelative:src\\inventorydashboard.api\\apiexceptionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|d:\\test_exam\\inventory-dashboard\\backend\\src\\inventorydashboard.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4503A85-703E-4A24-87C4-3BA4C7D8B45D}|src\\InventoryDashboard.Api\\InventoryDashboard.Api.csproj|solutionrelative:src\\inventorydashboard.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Persistence\\Migrations\\20261009154059_AddVehicleType.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\InventoryDashboard.Api\\Persistence\\Migrations\\20261009154059_AddVehicleType.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Persistence\\Migrations\\InventoryDbContextModelSnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\InventoryDashboard.Api\\Persistence\\Migrations\\InventoryDbContextModelSnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Persistence\\Migrations\\20261009101245_InitialInventory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\InventoryDashboard.Api\\Persistence\\Migrations\\20261009101245_InitialInventory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ActionService.cs",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Application\\Actions\\ActionService.cs",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Application\\Actions\\ActionService.cs",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Application\\Actions\\ActionService.cs",
+              "RelativeToolTip": "src\\InventoryDashboard.Application\\Actions\\ActionService.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAowCwAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T13:52:29.343Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\appsettings.Development.json",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\appsettings.Development.json",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-06T08:11:07.016Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ActionsController.cs",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Controllers\\ActionsController.cs",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\Controllers\\ActionsController.cs",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Controllers\\ActionsController.cs",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\Controllers\\ActionsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-28T15:20:59.138Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\Controllers\\DashboardController.cs",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\Controllers\\DashboardController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAACgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-28T15:19:35.204Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\appsettings.json",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\appsettings.json",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\appsettings.json",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-09T12:09:23.041Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "VehiclesController.cs",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Controllers\\VehiclesController.cs",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\Controllers\\VehiclesController.cs",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Controllers\\VehiclesController.cs",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\Controllers\\VehiclesController.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAwD8AAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-28T15:19:43.313Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Properties\\launchSettings.json",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-09T14:23:05.65Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "EfInventoryOperations.cs",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Infrastructure\\Persistence\\Adapters\\EfInventoryOperations.cs",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Infrastructure\\Persistence\\Adapters\\EfInventoryOperations.cs",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Infrastructure\\Persistence\\Adapters\\EfInventoryOperations.cs",
+              "RelativeToolTip": "src\\InventoryDashboard.Infrastructure\\Persistence\\Adapters\\EfInventoryOperations.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAIwB8AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T08:33:40.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ApiTelemetry.cs",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Diagnostics\\ApiTelemetry.cs",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\Diagnostics\\ApiTelemetry.cs",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Diagnostics\\ApiTelemetry.cs",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\Diagnostics\\ApiTelemetry.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T08:46:58.931Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "DevelopmentApiKeyAuthenticationHandler.cs",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Authentication\\DevelopmentApiKeyAuthenticationHandler.cs",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\Authentication\\DevelopmentApiKeyAuthenticationHandler.cs",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Authentication\\DevelopmentApiKeyAuthenticationHandler.cs",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\Authentication\\DevelopmentApiKeyAuthenticationHandler.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAE4AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-28T15:19:02.253Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Program.cs",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\Program.cs",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Program.cs",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\Program.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAEgAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-09T16:11:28.777Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "InventoryDbContextModelSnapshot.cs",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Persistence\\Migrations\\InventoryDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\Persistence\\Migrations\\InventoryDbContextModelSnapshot.cs",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Persistence\\Migrations\\InventoryDbContextModelSnapshot.cs",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\Persistence\\Migrations\\InventoryDbContextModelSnapshot.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-09T16:20:51.611Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "20261009154059_AddVehicleType.cs",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Persistence\\Migrations\\20261009154059_AddVehicleType.cs",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\Persistence\\Migrations\\20261009154059_AddVehicleType.cs",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Persistence\\Migrations\\20261009154059_AddVehicleType.cs",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\Persistence\\Migrations\\20261009154059_AddVehicleType.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-09T16:20:53.524Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "20261009101245_InitialInventory.cs",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Persistence\\Migrations\\20261009101245_InitialInventory.cs",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\Persistence\\Migrations\\20261009101245_InitialInventory.cs",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\Persistence\\Migrations\\20261009101245_InitialInventory.cs",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\Persistence\\Migrations\\20261009101245_InitialInventory.cs",
+              "ViewState": "AgIAAFUAAAAAAAAAAAAgwGsAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-09T12:18:45.58Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ApiExceptionHandler.cs",
+              "DocumentMoniker": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\ApiExceptionHandler.cs",
+              "RelativeDocumentMoniker": "src\\InventoryDashboard.Api\\ApiExceptionHandler.cs",
+              "ToolTip": "D:\\Test_Exam\\inventory-dashboard\\backend\\src\\InventoryDashboard.Api\\ApiExceptionHandler.cs",
+              "RelativeToolTip": "src\\InventoryDashboard.Api\\ApiExceptionHandler.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAAADIAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-09T12:08:58.842Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
